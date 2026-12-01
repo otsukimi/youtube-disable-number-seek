@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         YouTube 数字キー(1-9)シーク無効化
 // @namespace    otsukimi.userscripts
-// @version      1.1.2
-// @description  YouTubeで数字キー1〜9による再生位置シークを無効化します（0は有効のまま）。テキスト入力中は通常通り入力できます。動画ページのメニュー横に動作中インジケータ（ドット＋文字列）を表示します。
+// @version      1.1.3
+// @description  YouTubeで数字キー1〜9による再生位置シークを無効化します（0は有効のまま）。テキスト入力中は通常通り入力できます。動画ページのメニュー横に動作中インジケータ（ドット＋文字列）を表示します。キー操作は動画ページでのみ動作します。
 // @author       Otsukimi
 // @match        *://www.youtube.com/*
 // @match        *://youtube.com/*
@@ -24,6 +24,9 @@
   }
 
   window.addEventListener('keydown', function (e) {
+    // 動画ページ（/watch）以外ではキー操作を一切しない
+    if (location.pathname !== '/watch') return;
+
     // Ctrl/Alt/Meta 付きはブラウザや拡張機能のショートカットの可能性があるので触らない
     if (e.ctrlKey || e.altKey || e.metaKey) return;
 
